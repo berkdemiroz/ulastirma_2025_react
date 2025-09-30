@@ -10,7 +10,7 @@ export function validatePassword(password: string) {
 
 // name surname - valid - only letters and space - min 3 max 30 char - no number
 export function validateName(name: string) {
-  const re = /^(?=.*\s)(?=.{3,30}$)[a-zA-Z\s]+$/;
+  const re = /^[a-zA-Z ]{3,30}$/;
   return re.test(String(name));
 }
 

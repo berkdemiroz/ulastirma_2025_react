@@ -1,9 +1,35 @@
+import { response } from "express";
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
+import { apiConfig } from "../services/apiConfig";
+import { userLogin } from "../services/userService";
+import { validateEmail, validatePassword } from "../utils/valid";
 
 function LoginPage() {
+  const navigate = useNavigate();
   const sendLogin = (event: React.FormEvent) => {
     event.preventDefault();
+    if (!validateEmail(email)) {
+      toast.error("Email is not valid");
+    } else if (!validatePassword(password)) {
+      toast.error("Password is not valid");
+    } else {
+      userLogin(email, password)
+        .then((response) => {
+          const data = response.data;
+          localStorage.setItem("token", data.data.access_token);
+          apiConfig.defaults.headers.common["Authorization"] =
+            "Bearer " + data.data.access_token;
+          //navigate replace true
+          navigate("/dashboard", { replace: true });
+          toast.success(data.data.user.name + " is logged in!");
+        })
+        .catch((error) => {
+          toast.error("Authentication has failed!");
+        });
+    }
+
     console.log(email, password);
   };
 
