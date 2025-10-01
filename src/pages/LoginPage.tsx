@@ -1,4 +1,3 @@
-import { response } from "express";
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -21,7 +20,6 @@ function LoginPage() {
           localStorage.setItem("token", data.data.access_token);
           apiConfig.defaults.headers.common["Authorization"] =
             "Bearer " + data.data.access_token;
-          //navigate replace true
           navigate("/dashboard", { replace: true });
           toast.success(data.data.user.name + " is logged in!");
         })
