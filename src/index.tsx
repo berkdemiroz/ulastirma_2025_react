@@ -8,6 +8,9 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import DashboardPage from "./pages/DashboardPage";
 import Control from "./pages/Control";
+import ProductDetail from "./pages/ProductDetail";
+import Likes from "./pages/Likes";
+import NotFound from "./pages/NotFound";
 
 const route = (
   <BrowserRouter>
@@ -15,6 +18,12 @@ const route = (
       <Route path="/" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/dashboard" element={<Control item={<DashboardPage />} />} />
+      <Route
+        path="/productDetail/:id"
+        element={<Control item={<ProductDetail />} />}
+      />
+      <Route path="/likes" element={<Control item={<Likes />} />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
     <ToastContainer />
   </BrowserRouter>

@@ -16,6 +16,11 @@ export interface Pagination {
   total_pages: number;
 }
 
+export interface IOneProduct {
+  meta: Meta;
+  data: IProduct;
+}
+
 export interface IProduct {
   id: number;
   title: string;

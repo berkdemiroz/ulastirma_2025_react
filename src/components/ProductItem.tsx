@@ -1,4 +1,5 @@
 import { type ReactElement } from "react";
+import { NavLink } from "react-router-dom";
 import { IProduct } from "../models/IAllProducts";
 
 export default function ProductItem(props: { item: IProduct }): ReactElement {
@@ -10,9 +11,12 @@ export default function ProductItem(props: { item: IProduct }): ReactElement {
           {props.item.title}
         </h5>
         <p className="card-text">Price: {props.item.price}₺</p>
-        <a href="#" className="btn btn-primary">
-          Go somewhere
-        </a>
+        <NavLink
+          to={"/productDetail/" + props.item.id}
+          className="btn btn-primary"
+        >
+          Go to Detail
+        </NavLink>
       </div>
     </div>
   );
