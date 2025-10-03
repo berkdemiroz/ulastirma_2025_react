@@ -1,9 +1,29 @@
-import { type ReactElement } from "react";
+import { useEffect, type ReactElement } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { NavLink } from "react-router-dom";
 import { User } from "../models/IUser";
 import { userLogout } from "../services/userService";
+import { ELikes, ILikeAction } from "../useRedux/likesReducer";
+import { StateType } from "../useRedux/store";
+import { encrypt } from "../utils/encDec";
+import { allLikes } from "../utils/likesStore";
 
 export default function Navbar(props: { user?: User }): ReactElement {
+  //redux data send
+  const dispatch = useDispatch();
+  //redux data pull
+  const likesArr = useSelector((state: StateType) => state.likesReducer);
+  useEffect(() => {
+    const pass = encrypt("12345");
+    console.log(pass);
+    const arr = allLikes();
+    const likesObj: ILikeAction = {
+      type: ELikes.LIST,
+      payload: arr,
+    };
+    dispatch(likesObj);
+  }, []);
+
   const logout = () => {
     userLogout().then((response) => {
       localStorage.removeItem("token");
@@ -29,13 +49,26 @@ export default function Navbar(props: { user?: User }): ReactElement {
         </button>
         <div className="collapse navbar-collapse" id="navbarSupportedContent">
           <ul className="navbar-nav me-auto mb-2 mb-lg-0">
-            <NavLink to={"/dashboard"} className="nav-link" aria-current="page">
-              Products
-            </NavLink>
+            <li className="nav-item">
+              <NavLink
+                to={"/dashboard"}
+                className="nav-link"
+                aria-current="page"
+              >
+                Products
+              </NavLink>
+            </li>
 
-            <NavLink to={"/likes"} className="nav-link" aria-current="page">
-              Likes
-            </NavLink>
+            <li className="nav-item">
+              <NavLink to={"/likes"} className="nav-link" aria-current="page">
+                Likes
+              </NavLink>
+            </li>
+            <li className="nav-item">
+              <NavLink to={"/users"} className="nav-link" aria-current="page">
+                Users
+              </NavLink>
+            </li>
             <li className="nav-item">
               <a className="nav-link active" aria-current="page" href="#">
                 Home
@@ -74,7 +107,7 @@ export default function Navbar(props: { user?: User }): ReactElement {
             </li>
             <li className="nav-item">
               <a className="nav-link disabled" aria-disabled="true">
-                Welcome {props.user?.name}
+                {props.user?.name} ({likesArr.length})
               </a>
             </li>
           </ul>

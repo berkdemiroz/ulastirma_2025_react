@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import Seo from "../components/Seo";
 import { apiConfig } from "../services/apiConfig";
 import { userLogin } from "../services/userService";
 import { validateEmail, validatePassword } from "../utils/valid";
@@ -36,6 +37,7 @@ function LoginPage() {
 
   return (
     <>
+      <Seo title="Login" description="Login Page Description" />
       <div className="row">
         <div className="col-sm-4"></div>
         <div className="col-sm-4">

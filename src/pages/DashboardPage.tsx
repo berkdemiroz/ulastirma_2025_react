@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import ProductItem from "../components/ProductItem";
+import Seo from "../components/Seo";
 import { IProduct } from "../models/IAllProducts";
 import { getAllProducts } from "../services/productService";
 
@@ -22,6 +23,7 @@ export default function DashboardPage() {
   }, [currentPage]);
   return (
     <>
+      <Seo title="Products" description="Dashboard Page" />
       <h2>Products</h2>
       <nav>
         <ul className="pagination pagination-sm justify-content-end">

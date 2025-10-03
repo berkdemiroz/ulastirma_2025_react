@@ -1,8 +1,11 @@
 import { useEffect, useState, type ReactElement } from "react";
+import { useDispatch } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
+import Seo from "../components/Seo";
 import { IProduct } from "../models/IAllProducts";
 import { getOneProduct } from "../services/productService";
-import { addRemoveLike, fncIsLike } from "../utils/likesStore";
+import { ELikes, ILikeAction } from "../useRedux/likesReducer";
+import { addRemoveLike, allLikes, fncIsLike } from "../utils/likesStore";
 
 export default function ProductDetail(): ReactElement {
   const params = useParams();
@@ -11,6 +14,9 @@ export default function ProductDetail(): ReactElement {
   const [bigImage, setBigImage] = useState("");
   const [isLike, setIsLike] = useState(false);
   const id = Number(params.id);
+
+  //redux data send
+  const dispatch = useDispatch();
 
   useEffect(() => {
     const id = Number(params.id);
@@ -38,9 +44,20 @@ export default function ProductDetail(): ReactElement {
   const addRemove = () => {
     setIsLike(!isLike);
     addRemoveLike(id);
+
+    const arr = allLikes();
+    const likesObj: ILikeAction = {
+      type: ELikes.LIST,
+      payload: arr,
+    };
+    dispatch(likesObj);
   };
   return (
     <>
+      <Seo
+        title={item ? item.title : "Product Detail"}
+        description={item ? item.description : "Product Detail Page"}
+      />
       {item && (
         <>
           <div className="row">

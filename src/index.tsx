@@ -11,22 +11,31 @@ import Control from "./pages/Control";
 import ProductDetail from "./pages/ProductDetail";
 import Likes from "./pages/Likes";
 import NotFound from "./pages/NotFound";
+import { Provider } from "react-redux";
+import { store } from "./useRedux/store";
+import Users from "./pages/Users";
 
 const route = (
-  <BrowserRouter>
-    <Routes>
-      <Route path="/" element={<LoginPage />} />
-      <Route path="/register" element={<RegisterPage />} />
-      <Route path="/dashboard" element={<Control item={<DashboardPage />} />} />
-      <Route
-        path="/productDetail/:id"
-        element={<Control item={<ProductDetail />} />}
-      />
-      <Route path="/likes" element={<Control item={<Likes />} />} />
-      <Route path="*" element={<NotFound />} />
-    </Routes>
-    <ToastContainer />
-  </BrowserRouter>
+  <Provider store={store}>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route
+          path="/dashboard"
+          element={<Control item={<DashboardPage />} />}
+        />
+        <Route
+          path="/productDetail/:id"
+          element={<Control item={<ProductDetail />} />}
+        />
+        <Route path="/likes" element={<Control item={<Likes />} />} />
+        <Route path="/users" element={<Control item={<Users />} />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+      <ToastContainer />
+    </BrowserRouter>
+  </Provider>
 );
 
 const root = ReactDOM.createRoot(
